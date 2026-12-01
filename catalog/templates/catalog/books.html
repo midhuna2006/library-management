@@ -1,0 +1,153 @@
+
+{% extends 'catalog/base.html' %}
+
+{% block title %}Books Page{% endblock %}
+
+{% block content %}
+
+<h1>Books Page</h1>
+
+<p>Welcome to the books section. Find book information and library details here.</p>
+
+<br>
+
+<form method="GET">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by title, author or ISBN"
+        value="{{ search|default:'' }}"
+    >
+
+    <select name="genre">
+
+        <option value="">All Genres</option>
+
+        {% for genre in genres %}
+
+            <option value="{{ genre.id }}"
+                {% if selected_genre == genre.id|stringformat:"s" %}selected{% endif %}>
+                {{ genre.name }}
+            </option>
+
+        {% endfor %}
+
+    </select>
+
+    <button type="submit">Search</button>
+
+    <a href="{% url 'book_list' %}">Clear</a>
+
+</form>
+
+
+<table>
+
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>ISBN</th>
+        <th>Genre</th>
+        <th>Published Year</th>
+        <th>Copies</th>
+        <th>Available</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for book in books %}
+
+    <tr>
+
+        <td>{{ book.title }}</td>
+
+        <td>{{ book.author }}</td>
+
+        <td>{{ book.isbn }}</td>
+
+        <td>{{ book.genre.name }}</td>
+
+        <td>{{ book.published_year }}</td>
+
+        <td>{{ book.copies }}</td>
+
+        <td>
+            {% if book.is_available %}
+                Yes
+            {% else %}
+                No
+            {% endif %}
+        </td>
+
+        <td>
+
+            <a href="{% url 'book_detail' book.id %}" class="btn view">
+                View
+            </a>
+
+            <a href="{% url 'edit_book' book.id %}" class="btn edit">
+                Edit
+            </a>
+
+            <a href="{% url 'delete_book' book.id %}" class="btn delete">
+                Delete
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="8">No books found.</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+
+<br>
+
+<a href="{% url 'add_book' %}" class="btn add">
+    + Add Book
+</a>
+
+
+
+<div class="pagination">
+
+    {% if books.has_previous %}
+
+        <a href="?page=1&search={{ search|default:'' }}&genre={{ selected_genre|default:'' }}">
+            First
+        </a>
+
+        <a href="?page={{ books.previous_page_number }}&search={{ search|default:'' }}&genre={{ selected_genre|default:'' }}">
+            Previous
+        </a>
+
+    {% endif %}
+
+
+    <span>
+        Page {{ books.number }} of {{ books.paginator.num_pages }}
+    </span>
+
+
+    {% if books.has_next %}
+
+        <a href="?page={{ books.next_page_number }}&search={{ search|default:'' }}&genre={{ selected_genre|default:'' }}">
+            Next
+        </a>
+
+        <a href="?page={{ books.paginator.num_pages }}&search={{ search|default:'' }}&genre={{ selected_genre|default:'' }}">
+            Last
+        </a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

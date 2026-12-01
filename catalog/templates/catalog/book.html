@@ -1,0 +1,52 @@
+
+{% extends 'catalog/base.html' %}
+
+{% block title %}Book Details{% endblock %}
+
+{% block content %}
+
+<h1>Book Details</h1>
+
+<div class="form-box">
+
+    <p><strong>Title:</strong> {{ book.title }}</p>
+
+    <p><strong>Author:</strong> {{ book.author }}</p>
+
+    <p><strong>ISBN:</strong> {{ book.isbn }}</p>
+
+    <p><strong>Genre:</strong> {{ book.genre.name }}</p>
+
+    <p><strong>Published Year:</strong> {{ book.published_year }}</p>
+
+    <p><strong>Number of Copies:</strong> {{ book.copies }}</p>
+
+    <p>
+        <strong>Availability:</strong>
+
+        {% if book.is_available %}
+            Available
+        {% else %}
+            Not Available
+        {% endif %}
+    </p>
+
+    <p><strong>Description:</strong> {{ book.description|default:"No description" }}</p>
+
+    <p><strong>Created At:</strong> {{ book.created_at }}</p>
+
+    <p><strong>Updated At:</strong> {{ book.updated_at }}</p>
+
+    <br>
+
+    <a href="{% url 'edit_book' book.id %}" class="btn edit">
+        Edit
+    </a>
+
+    <a href="{% url 'book_list' %}">
+        Back to Books
+    </a>
+
+</div>
+
+{% endblock %}

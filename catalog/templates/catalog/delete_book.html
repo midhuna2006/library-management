@@ -1,0 +1,35 @@
+
+{% extends 'catalog/base.html' %}
+
+{% block title %}Delete Book{% endblock %}
+
+{% block content %}
+
+<div class="form-box">
+
+    <h1>Delete Book</h1>
+
+    <p>
+        Are you sure you want to delete
+        <strong>{{ book.title }}</strong>?
+    </p>
+
+    <br>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <button type="submit" class="btn delete">
+            Yes, Delete
+        </button>
+
+        <a href="{% url 'book_list' %}">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}
