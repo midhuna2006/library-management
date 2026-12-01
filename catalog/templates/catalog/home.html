@@ -1,0 +1,28 @@
+{% extends 'catalog/base.html' %}
+{% block title %}Home | Library Book Catalog{% endblock %}
+
+{% block content %}
+
+<section class="home-hero">
+
+    <span class="hero-label">YOUR DIGITAL LIBRARY</span>
+    <h1>Welcome to Library Book Catalog</h1>
+    <p class="hero-subtitle">
+        Manage your library books easily.
+    </p>
+    <p class="hero-description">
+        Explore books, search for your favourite books
+        and manage book information in one place.
+    </p>
+    <div class="hero-buttons">
+        <a href="{% url 'book_list' %}" class="btn view">
+            View All Books
+        </a>
+        <a href="{% url 'add_book' %}" class="btn add">
+            Add New Book
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}
